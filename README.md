@@ -280,3 +280,18 @@ Pembayaran **tetap via WhatsApp** (tidak berubah). Yang baru:
 
 Catatan keamanan tambahan: CSRF token pada semua API pelanggan, pembatas percobaan login (5x / 15 menit),
 batas pesanan per jam, validasi alamat & nomor HP di server, harga/ongkir/alamat selalu dibaca ulang dari database.
+
+
+## Version Control
+
+Proyek TAKA E-Commerce dikelola menggunakan Git dan GitHub sebagai bagian dari praktik Rekayasa Perangkat Lunak.
+
+### Git Workflow
+1. Membuat repository lokal.
+2. Melakukan commit terhadap perubahan.
+3. Membuat branch fitur.
+4. Melakukan push ke GitHub.
+5. Mengajukan Pull Request.
+6. Melakukan Code Review.
+7. Menggabungkan perubahan ke branch main.
+
