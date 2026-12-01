@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TAKA — Teknik Adikarya Abadi | Toko Bangunan & Custom Cutting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ============ TOPBAR ============ -->
+<div class="topbar">
+  <div class="container">
+    <div class="ticker" id="tickerText">Gratis ongkir area Kab. Bekasi &amp; sekitarnya · Custom cutting sesuai gambar teknik (DXF/DWG) · Konsultasi &amp; estimasi gratis</div>
+    <div class="tb-right">
+      <a href="akun.html#pesanan">Lacak Pesanan</a>
+      <a href="https://wa.me/6285607508549" class="js-wa-link" target="_blank" rel="noopener">Bantuan</a>
+      <a href="https://wa.me/6285607508549" class="js-wa-link" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<div class="navbar">
+  <div class="container nav-main">
+    <a href="index.html" class="brand">
+      <img src="assets/logo-small.jpg" alt="TAKA logo" class="js-logo">
+      <div class="word"><b>TAKA</b><span>TEKNIK ADIKARYA ABADI</span></div>
+    </a>
+
+    <nav class="nav-links">
+      <div class="nav-item active"><a href="index.html">Home</a></div>
+      <div class="nav-item"><a href="katalog.html">Katalog</a></div>
+      <div class="nav-item"><a href="belanja.html">Belanja</a></div>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="search-wrap" id="searchWrap">
+        <button class="nav-icon-btn" onclick="toggleSearch()" aria-label="Cari">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        </button>
+        <input class="search-input" id="searchInput" type="text" placeholder="Cari produk…" oninput="searchProducts(this.value)">
+      </div>
+      <div class="acct-wrap" id="acctWrap">
+        <button class="nav-icon-btn" id="acctBtn" aria-label="Akun saya" aria-haspopup="true" aria-expanded="false" onclick="toggleAcctMenu(event)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+          <span class="acct-dot" id="acctDot" style="display:none;"></span>
+        </button>
+        <div class="acct-menu" id="acctMenu" role="menu"></div>
+      </div>
+      <button class="nav-icon-btn" onclick="openCart()" aria-label="Keranjang">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h2l1.6 10.6A2 2 0 0 0 8.6 18h8.8a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9" cy="21" r="1"/><circle cx="17" cy="21" r="1"/></svg>
+        <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+      </button>
+      <button class="nav-icon-btn hamburger" onclick="toggleMobileMenu(true)" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mm-head">
+    <div class="brand"><img src="assets/logo-small.jpg" style="height:32px;" alt="TAKA" class="js-logo"></div>
+    <button class="nav-icon-btn" onclick="toggleMobileMenu(false)">✕</button>
+  </div>
+  <ul>
+    <li><a href="index.html" onclick="toggleMobileMenu(false)">Home</a></li>
+    <li><a href="katalog.html" onclick="toggleMobileMenu(false)">Katalog</a></li>
+    <li><a href="belanja.html" onclick="toggleMobileMenu(false)">Belanja</a></li>
+    <li><a href="#" onclick="toggleMobileMenu(false); openCart(); return false;">Keranjang</a></li>
+    <li><a href="akun.html" id="mmAccount">Masuk / Daftar</a></li>
+    <li><a href="https://wa.me/6285607508549" class="js-wa-link">Hubungi Kami</a></li>
+  </ul>
+</div>
+
+<!-- ============ PROFIL PERUSAHAAN ============ -->
+<section class="hero" id="profil">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow" id="heroEyebrow">Kab. Bekasi, Jawa Barat</div>
+      <h1>Material bangunan,<br>dipotong presisi <em>laser.</em></h1>
+      <p class="lead" id="heroLead">TAKA — Teknik Adikarya Abadi bergerak di bidang jasa pemotongan material logam dan non-logam menggunakan teknologi CNC laser cutting dan CNC router, lengkap dengan layanan fabrikasi dan instalasi. Berlokasi di Kabupaten Bekasi, Jawa Barat, kami mempertemukan kebutuhan material konstruksi Anda dengan presisi hasil potong industri.</p>
+      <div class="hero-cta">
+        <a href="katalog.html" class="btn gold">Lihat Katalog</a>
+        <a href="#pemesanan" class="btn outline">Ajukan Pemesanan</a>
+      </div>
+      <div class="hero-stats">
+        <div><b id="hs1v">±0.1mm</b><span id="hs1l">TOLERANSI POTONG</span></div>
+        <div><b id="hs2v">24 JAM</b><span id="hs2l">ESTIMASI PENGERJAAN</span></div>
+        <div><b id="hs3v">500+</b><span id="hs3l">PROYEK SELESAI</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 400 400">
+        <rect x="30" y="30" width="340" height="340" fill="var(--steel-150)"/>
+        <path class="laser-path" d="M60 340 L60 120 L200 40 L340 120 L340 200 L260 200 L260 340 Z"/>
+        <path d="M60 340 L60 120 L200 40 L340 120 L340 200 L260 200 L260 340 Z" fill="var(--brass-soft)" opacity="0.35"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANNER / IKLAN (dari Admin CMS) ============ -->
+<section class="section banner-section" id="bannerSection" style="display:none; padding-top:0;">
+  <div class="container">
+    <div class="banner-track" id="bannerTrack"></div>
+  </div>
+</section>
+
+<!-- ============ PORTOFOLIO ============ -->
+<section class="section alt" id="portofolio">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="tag">Portofolio</span><h2>Proyek yang sudah kami kerjakan</h2></div>
+      <p>Contoh hasil pekerjaan cutting &amp; fabrikasi untuk berbagai kebutuhan klien.</p>
+    </div>
+  </div>
+  <div class="container portfolio-wrap">
+    <button class="portfolio-arrow prev" onclick="scrollPortfolio(-1)" aria-label="Sebelumnya">‹</button>
+    <div class="portfolio-track" id="portfolioTrack">
+      <div style="padding:40px 10px; color:var(--steel-700);">Memuat portofolio…</div>
+    </div>
+    <button class="portfolio-arrow next" onclick="scrollPortfolio(1)" aria-label="Berikutnya">›</button>
+  </div>
+</section>
+
+<!-- ============ PAKET WEBSITE / LAYANAN (dari Admin CMS) ============ -->
+<section class="section" id="packagesSection" style="display:none;">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="tag">Paket</span><h2>Pilih paket yang sesuai kebutuhan</h2></div>
+      <p>Hubungi kami lewat WhatsApp untuk detail &amp; negosiasi lebih lanjut.</p>
+    </div>
+    <div class="packages-grid" id="packagesGrid"></div>
+  </div>
+</section>
+
+<!-- ============ PEMESANAN ============ -->
+<section class="cutting-cta" id="pemesanan">
+  <div class="container cutting-grid">
+    <div>
+      <span class="tag" style="color:var(--brass);">Pemesanan</span>
+      <h2>Punya gambar sendiri?<br>Kami potong sesuai desain.</h2>
+      <p>Layanan CNC laser cutting untuk material logam (besi, stainless, aluminium) dan CNC router untuk material non-logam (akrilik, kayu, MDF). Cocok untuk kebutuhan konstruksi, signage, furniture, hingga part industri.</p>
+      <ul style="color:var(--steel-300); font-size:13.5px; line-height:2; padding-left:18px; margin:0;">
+        <li>Toleransi potong hingga ±0.1mm</li>
+        <li>Menerima file DXF, DWG, AI, PDF</li>
+        <li>Estimasi gratis, tanpa minimum order untuk sebagian material</li>
+      </ul>
+    </div>
+    <div class="upload-box">
+      <h4>Ajukan Pemesanan / Estimasi Cutting</h4>
+      <div class="field"><label>NAMA</label><input type="text" id="ccName" placeholder="Nama Anda"></div>
+      <div class="field"><label>NO. WHATSAPP</label><input type="text" id="ccPhone" placeholder="08xx xxxx xxxx"></div>
+      <div class="field"><label>JENIS MATERIAL</label>
+        <select id="ccMaterial">
+          <option>Plat Besi / Stainless / Aluminium</option>
+          <option>Akrilik</option>
+          <option>MDF / Multiplek / Kayu</option>
+          <option>Lainnya</option>
+        </select>
+      </div>
+      <div class="field"><label>UPLOAD FILE DESAIN (DXF/DWG/PDF)</label><input type="file" id="ccFile"></div>
+      <div class="field"><label>CATATAN UKURAN / KEBUTUHAN</label><textarea id="ccNote" placeholder="Contoh: plat 3mm, ukuran 600x400mm, 10 pcs"></textarea></div>
+      <button class="btn gold full" onclick="submitCustom()">Kirim Permintaan Pemesanan</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo-footer.jpg" alt="TAKA Teknik Adikarya Abadi" class="js-logo">
+        <p id="footBrandDesc">Toko bangunan online &amp; jasa CNC laser cutting / CNC router. Berlokasi di Kabupaten Bekasi, Jawa Barat.</p>
+      </div>
+      <div class="foot-col"><h4>Kategori</h4><ul>
+        <li><a href="katalog.html?cat=plat">Plat &amp; Lembaran</a></li>
+        <li><a href="katalog.html?cat=besi">Besi &amp; Baja</a></li>
+        <li><a href="katalog.html?cat=nonlogam">Non-Logam</a></li>
+        <li><a href="katalog.html?cat=aksesoris">Aksesoris</a></li>
+        <li><a href="belanja.html">Belanja Cepat →</a></li>
+      </ul></div>
+      <div class="foot-col"><h4>Perusahaan</h4><ul>
+        <li><a href="#profil">Profil Perusahaan</a></li>
+        <li><a href="#portofolio">Portofolio</a></li>
+        <li><a href="#pemesanan">Pemesanan</a></li>
+        <li><a href="https://wa.me/6285607508549" class="js-wa-link">Hubungi Kami</a></li>
+      </ul></div>
+      <div class="foot-col"><h4>Kontak</h4><ul>
+        <li id="footAddress">Kabupaten Bekasi, Jawa Barat</li>
+        <li id="footHours">Senin–Sabtu, 08.00–17.00</li>
+        <li id="footEmail">hello@taka-cutting.co.id</li>
+        <li id="footPhone">+62 856-0750-8549</li>
+      </ul>
+      <ul id="footSocialList" class="foot-social-list"></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div id="footCopyright">© 2026 TAKA Teknik Adikarya Abadi. Seluruh hak cipta dilindungi.</div>
+      <div class="pay-icons">
+        <span>Pemesanan &amp; Pembayaran via WhatsApp</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="overlay" id="overlay" onclick="closeAllOverlays()"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head"><h3>Keranjang</h3><button class="nav-icon-btn" onclick="closeCart()">✕</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</div>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="checkoutTitle">Checkout</h3><button class="nav-icon-btn" onclick="closeCheckout()">✕</button></div>
+    <div class="modal-body" id="checkoutBody"></div>
+  </div>
+</div>
+
+<!-- ============ PRODUCT DETAIL MODAL (Katalog) ============ -->
+<div class="modal" id="productModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="pmTitle">Detail Produk</h3><button class="nav-icon-btn" onclick="closeProductModal()">✕</button></div>
+    <div class="modal-body" id="pmBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/address.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
